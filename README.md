@@ -4,11 +4,6 @@ Turns messy SAP discovery inputs (workshop transcripts + custom ABAP code)
 into a structured, traceable fit-gap workbook, matching the Explore phase
 of SAP Activate.
 
-## Web Frontend (recommended for the demo video)
-
-Instead of running everything in the terminal, there's a Streamlit web UI
-that wraps the same pipeline in a clickable browser interface — much better
-for recording a demo.
 
 Setup:
 ```
@@ -20,11 +15,7 @@ Run:
 streamlit run app.py
 ```
 
-This opens automatically in your browser (usually http://localhost:8501).
-Check "Use sample data" in the sidebar, click **Run Analysis**, and you'll
-see live metrics, a color-coded fit-gap table, the custom code analysis
-table with risk signals, and a download button for the Excel workbook —
-all without touching a terminal after the initial launch command.
+
 
 ## Setup (backend / terminal mode)
 
@@ -35,22 +26,15 @@ pip install pandas openpyxl scikit-learn
 Optional, for real LLM-backed extraction/classification instead of the
 rule-based fallback. Two provider options:
 
-**Option A — Anthropic Claude (paid, requires credits):**
+
 ```
 pip install anthropic
 export ANTHROPIC_API_KEY="your-key-here"
 ```
 
-**Option B — Google Gemini (free tier, no credit card required):**
-```
-pip install google-genai
-export GEMINI_API_KEY="your-key-here"
-```
-Get a free key at https://aistudio.google.com — sign in with a Google
-account, click "Get API key." No billing setup needed.
 
-If both keys are set, Claude is used by default. Either path is
-auto-detected — no code changes needed to switch providers.
+
+
 
 ## Run
 
