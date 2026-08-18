@@ -1,0 +1,72 @@
+[
+  {
+    "statement_id": "STMT-001",
+    "statement_text": "So right now, whenever a purchase order comes in under five hundred euros, we don't actually run it through the normal three-way match. Someone in the AP team just eyeballs the invoice against the PO and approves it manually if it looks fine.",
+    "source_lines": "lines 4-6",
+    "status": "FIT",
+    "confidence": 0.143,
+    "matched_process_id": "P2P-010",
+    "matched_process_name": "Three-Way Match Invoice Verification",
+    "classification_reason": "Matches standard process 'Three-Way Match Invoice Verification' (P2P-010) with similarity 0.14."
+  },
+  {
+    "statement_id": "STMT-002",
+    "statement_text": "For anything above that threshold, we do use the standard three-way match process, matching purchase order, goods receipt, and invoice before payment is released.",
+    "source_lines": "lines 8-9",
+    "status": "FIT",
+    "confidence": 0.429,
+    "matched_process_id": "P2P-010",
+    "matched_process_name": "Three-Way Match Invoice Verification",
+    "classification_reason": "Matches standard process 'Three-Way Match Invoice Verification' (P2P-010) with similarity 0.43."
+  },
+  {
+    "statement_id": "STMT-003",
+    "statement_text": "We also have a custom report that our IT team built years ago, it pulls open PO line items older than ninety days and emails a reminder to the requester every Monday morning. Nobody remembers exactly why ninety days was chosen but it's been running for about eight years now.",
+    "source_lines": "lines 11-14",
+    "status": "GAP",
+    "confidence": 0.139,
+    "matched_process_id": "P2P-030",
+    "matched_process_name": "Open PO Item Monitoring and Reminder",
+    "classification_reason": "Statement contains explicit custom-build language (matched signal term), overriding similarity score."
+  },
+  {
+    "statement_id": "STMT-004",
+    "statement_text": "Goods receipt is handled at the warehouse using barcode scanning, and that triggers an automatic posting into the system, that part works fine and matches what most companies do.",
+    "source_lines": "lines 16-18",
+    "status": "FIT",
+    "confidence": 0.266,
+    "matched_process_id": "P2P-020",
+    "matched_process_name": "Goods Receipt via Barcode/Mobile Scanning",
+    "classification_reason": "Matches standard process 'Goods Receipt via Barcode/Mobile Scanning' (P2P-020) with similarity 0.27."
+  },
+  {
+    "statement_id": "STMT-005",
+    "statement_text": "One tricky area is our vendor rebate calculation. We have negotiated rebate agreements with about twelve key suppliers based on cumulative purchase volume per quarter, and there's a custom Z-program that calculates the rebate accrual and posts it to a separate GL account. This was built specifically for our business, we don't think it's a standard SAP thing.",
+    "source_lines": "lines 20-24",
+    "status": "GAP",
+    "confidence": 0.214,
+    "matched_process_id": "P2P-050",
+    "matched_process_name": "Vendor Rebate and Condition-Based Settlement",
+    "classification_reason": "Statement contains explicit custom-build language (matched signal term), overriding similarity score."
+  },
+  {
+    "statement_id": "STMT-006",
+    "statement_text": "Invoice approval workflow currently requires two levels of sign-off for anything over ten thousand euros, that's handled through a custom approval matrix built into a Z-transaction, not the standard release strategy.",
+    "source_lines": "lines 26-28",
+    "status": "GAP",
+    "confidence": 0.317,
+    "matched_process_id": "P2P-040",
+    "matched_process_name": "Invoice Release Strategy / Approval Workflow",
+    "classification_reason": "Statement contains explicit custom-build language (matched signal term), overriding similarity score."
+  },
+  {
+    "statement_id": "STMT-007",
+    "statement_text": "Finally, month end closing for the AP subledger follows a fairly standard process, we run the standard payment run, reconcile open items, and close the period using normal SAP transactions.",
+    "source_lines": "lines 30-32",
+    "status": "FIT",
+    "confidence": 0.585,
+    "matched_process_id": "FI-010",
+    "matched_process_name": "Accounts Payable Period-End Closing",
+    "classification_reason": "Matches standard process 'Accounts Payable Period-End Closing' (FI-010) with similarity 0.58."
+  }
+]

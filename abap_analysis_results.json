@@ -1,0 +1,53 @@
+[
+  {
+    "filename": "z_approval_matrix.abap",
+    "inferred_domain": "approval_workflow",
+    "structural_signals": {
+      "tables_read": [
+        "zappr_matrix"
+      ],
+      "z_tables_referenced": [
+        "zappr_matrix"
+      ],
+      "bapi_or_function_calls": [
+        "SO_NEW_DOCUMENT_ATT_SEND_API1"
+      ],
+      "loop_count": 0,
+      "if_statement_count": 1,
+      "comment_line_count": 5,
+      "complexity_estimate": "Low"
+    },
+    "risk_signals": [
+      "Hardcoded business value found in comments/logic \u2014 will not survive config changes without a code update.",
+      "Numeric threshold embedded directly in code rather than driven by configuration table.",
+      "Comment or logic suggests a data lookup keyed on a questionable field \u2014 worth a functional review, not just technical."
+    ],
+    "standard_overlap_candidate": "Invoice Release Strategy / Approval Workflow (P2P-040)",
+    "assessment": "Possible overlap with standard process 'Invoice Release Strategy / Approval Workflow' (P2P-040) -- recommend functional review to confirm whether this custom code can be retired in favor of standard functionality."
+  },
+  {
+    "filename": "z_rebate_accrual_calc.abap",
+    "inferred_domain": "rebate",
+    "structural_signals": {
+      "tables_read": [
+        "ekpo",
+        "lfa1"
+      ],
+      "z_tables_referenced": [],
+      "bapi_or_function_calls": [
+        "BAPI_ACC_DOCUMENT_POST"
+      ],
+      "loop_count": 2,
+      "if_statement_count": 1,
+      "comment_line_count": 6,
+      "complexity_estimate": "Low"
+    },
+    "risk_signals": [
+      "Hardcoded business value found in comments/logic \u2014 will not survive config changes without a code update.",
+      "Calls a BAPI/function module directly, bypassing the standard framework (e.g., workflow or condition/settlement engine) that would normally wrap it.",
+      "Numeric threshold embedded directly in code rather than driven by configuration table."
+    ],
+    "standard_overlap_candidate": "Vendor Rebate and Condition-Based Settlement (P2P-050)",
+    "assessment": "Possible overlap with standard process 'Vendor Rebate and Condition-Based Settlement' (P2P-050) -- recommend functional review to confirm whether this custom code can be retired in favor of standard functionality."
+  }
+]

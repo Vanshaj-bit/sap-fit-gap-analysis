@@ -1,0 +1,44 @@
+[
+  {
+    "process_id": "P2P-010",
+    "process_name": "Three-Way Match Invoice Verification",
+    "description": "Standard invoice verification matching purchase order, goods receipt, and vendor invoice before payment release, applied uniformly regardless of invoice value.",
+    "module": "MM/FI"
+  },
+  {
+    "process_id": "P2P-020",
+    "process_name": "Goods Receipt via Barcode/Mobile Scanning",
+    "description": "Warehouse goods receipt posting triggered by barcode or mobile data entry, automatically updating inventory and triggering downstream invoice verification.",
+    "module": "MM/WM"
+  },
+  {
+    "process_id": "P2P-030",
+    "process_name": "Open PO Item Monitoring and Reminder",
+    "description": "Standard reporting for open purchase order line items aged beyond a configurable threshold, with standard dunning/reminder notifications to requesters or buyers.",
+    "module": "MM"
+  },
+  {
+    "process_id": "P2P-040",
+    "process_name": "Invoice Release Strategy / Approval Workflow",
+    "description": "Standard release strategy for invoices or purchase documents based on configurable value thresholds and approval hierarchy levels.",
+    "module": "MM/FI"
+  },
+  {
+    "process_id": "P2P-050",
+    "process_name": "Vendor Rebate and Condition-Based Settlement",
+    "description": "Standard vendor rebate arrangements based on purchasing volume, using condition contracts and settlement management to calculate and post accruals.",
+    "module": "MM/FI"
+  },
+  {
+    "process_id": "FI-010",
+    "process_name": "Accounts Payable Period-End Closing",
+    "description": "Standard AP subledger closing process including payment run execution, open item reconciliation, and period close using standard closing transactions.",
+    "module": "FI"
+  },
+  {
+    "process_id": "FI-020",
+    "process_name": "Standard Payment Run Execution",
+    "description": "Automatic payment program execution for scheduled vendor payments based on payment terms and due dates.",
+    "module": "FI"
+  }
+]
